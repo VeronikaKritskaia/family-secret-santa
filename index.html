@@ -58,7 +58,7 @@ function show() {
       : esc(w);
     h += "<div class=\"muted\">Hi " + esc(who) + "! You’re buying for</div><div class=\"res\"><b>" + esc(t) + "</b><div class=\"muted\">Their wishlist</div><div class=\"wl\">" + (wishlist || "Nothing added yet — check back soon.") + "</div></div>";
   } else {
-    h += "<label class=\"muted\" for=\"who\">Who are you?</label><select id=\"who\"><option value=\"\">Pick your name…</option>" + names.map(n => "<option>" + esc(n) + "</option>").join("") + "</select><button id=\"go\">That’s me</button><p class=\"muted\">Once you confirm, this can’t be changed on this device.</p>";
+    h += "<select id=\"who\"><option value=\"\">Who are you?</option>" + names.map(n => "<option>" + esc(n) + "</option>").join("") + "</select><button id=\"go\">That’s me</button><p class=\"muted\">Once you confirm, this can’t be changed on this device.</p>";
   }
   $app.innerHTML = h + "</div>";
   const go = document.getElementById("go");
