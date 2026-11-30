@@ -30,14 +30,17 @@ const WISHLISTS = {
    {label: "Amazon wishlist item 2", url: "https://amzn.eu/d/0aVPnPRo", note: "Or similar items"}
  ],
  "Dave": [
-   {label: "Purgatorio — Illustrated Edition", url: "https://www.amazon.de/-/en/Dantes-Divine-Comedy-Purgatorio-Illustrated/dp/1398848743/ref=zg-te-pba_d_sccl_1_2/701-4125117-0162567?pd_rd_w=XDdNK&content-id=amzn1.sym.2773ee31-e1d7-4b66-89a3-82d27d16ebdc&pf_rd_p=2773ee31-e1d7-4b66-89a3-82d27d16ebdc&pf_rd_r=Y1BBSQD9HKHT7AHXY03A&pd_rd_wg=lHymo&pd_rd_r=d798e412-9085-4eb3-9077-2ce88af79ef7&pd_rd_i=1398848743&psc=1"},
-   {label: "Divina Commedia — Complete Italian Edition", url: "https://www.amazon.de/-/en/Divina-Commedia-Ediz-integrale-commentata/dp/8854165069/ref=sr_1_1?crid=EOA27EUJRDHV&dib=eyJ2IjoiMSJ9.6QbSy0YxDuZmqbrEdf3vpXoN_I9Sa4qfBtffOt1TyeFfimwAW15oeI7PwiadHAPcV-yHbeqxiQf_GoK5Q9J4E9VTXNqDtFOlSvorXL5QCPrR_h5KQq1ey9gcrgDOywROoVJhaLhV4Tb0G_ZT6RlUwspC6GCjiap3QlpvDXbOv2-wqkwIX8A3zkQucWffxhcvxNKY0cz31zeiHekFiU1D8QBP0HRRwnsS4CijgH2GOUH-3IXDMkr4mCZGhMlkSybS5V8DuCRrOxIPJdAVF171eDfjLx6NAlnf84p4mFl5Yx4.3R82B8fNLlmgokooErtKkpRfPd5-BFP-_9fGK0P6BIc&dib_tag=se&keywords=dante+italiano&qid=1795951398&s=gift-cards&sprefix=dante+italiano%2Cgift-cards%2C190&sr=1-1"}
+   {label: "Purgatorio — Illustrated Edition", url: "https://www.amazon.de/dp/1398848743"},
+   {label: "Divina Commedia �� Complete Italian Edition", url: "https://www.amazon.de/dp/8854165069"}
  ],
  "Nicholas": [
    {label: "House of Leaves", url: "https://www.galaxus.ch/en/s18/product/house-of-leaves-english-mark-z-danielewski-fiction-books-7384129"}
  ],
  "Max": "",
- "Douglas": ""
+ "Douglas": [
+   {label: "Item 1", url: "https://ebay.io/m/rlKMLX"},
+   {label: "Item 2", url: "https://ebay.io/m/Gul3hJ"}
+ ]
 };
 
 // Matches (scrambled so they aren't readable at a glance). Don't edit.
@@ -45,7 +48,7 @@ const DRAW = "eyJOaWthIjogIk1heCIsICJBbGxhIjogIkRvdWdsYXMiLCAiSW5uYSI6ICJBbGxhIi
 
 const KEY = "santa-who";
 const $app = document.getElementById("app");
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = s => String(s).replace(/[&<>\"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let draw = {};
 try { draw = JSON.parse(atob(DRAW)); } catch (e) {}
 const names = Object.keys(draw);
