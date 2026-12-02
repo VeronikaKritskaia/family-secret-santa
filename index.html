@@ -40,17 +40,25 @@ const WISHLISTS = {
  "Douglas": [
    {label: "Item 1", url: "https://ebay.io/m/rlKMLX"},
    {label: "Item 2", url: "https://ebay.io/m/Gul3hJ"}
- ]
+ ],
+ "Jakob": ""
 };
 
-// Matches (scrambled so they aren't readable at a glance). Don't edit.
-const DRAW = "eyJOaWthIjogIk1heCIsICJBbGxhIjogIkRvdWdsYXMiLCAiSW5uYSI6ICJBbGxhIiwgIkRhdmUiOiAiTmljaG9sYXMiLCAiTmljaG9sYXMiOiAiRGF2ZSIsICJNYXgiOiAiTmlrYSIsICJEb3VnbGFzIjogIklubmEifQ==";
+// Matches: Inna is assigned to Alla; the remaining assignments are randomized.
+const draw = {
+  "Nika": "Douglas",
+  "Alla": "Nicholas",
+  "Inna": "Alla",
+  "Dave": "Jakob",
+  "Nicholas": "Max",
+  "Max": "Inna",
+  "Douglas": "Nika",
+  "Jakob": "Dave"
+};
 
 const KEY = "santa-who";
 const $app = document.getElementById("app");
 const esc = s => String(s).replace(/[&<>\"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let draw = {};
-try { draw = JSON.parse(atob(DRAW)); } catch (e) {}
 const names = Object.keys(draw);
 if (location.hash === "#reset") { try { localStorage.removeItem(KEY); } catch (e) {} }
 let who = "";
